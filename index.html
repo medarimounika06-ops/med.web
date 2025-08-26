@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Guide - Medicine Usage & Tips</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Large Animated Background Medical Icons -->
+    <div class="background-medical-icons">
+        <div class="medical-icon capsule-1">💊</div>
+        <div class="medical-icon syringe-1">💉</div>
+        <div class="medical-icon bottle-1">🧴</div>
+        <div class="medical-icon stethoscope-1">🩺</div>
+        <div class="medical-icon thermometer-1">🌡️</div>
+        <div class="medical-icon capsule-2">💊</div>
+        <div class="medical-icon syringe-2">💉</div>
+        <div class="medical-icon bottle-2">🧴</div>
+        <div class="medical-icon syrup-1">🍯</div>
+        <div class="medical-icon syrup-2">🥤</div>
+    </div>  
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="main-title">
+                <span class="special-m">M</span>edicine Usage Guide
+            </h1>
+            <p class="subtitle">Your comprehensive health companion for medicines, dosages, and wellness tips</p>
+            
+            <!-- Theme Toggle Button -->
+            <label class="theme-switch" for="theme-toggle" aria-label="Toggle dark/light theme">
+                <input type="checkbox" id="theme-toggle" aria-describedby="theme-description">
+                <span class="slider round"></span>
+                <span class="theme-label" id="theme-label">🌙</span>
+            </label>
+            <div id="theme-description" class="sr-only">Toggle between light and dark theme for better accessibility</div>
+            
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="search-input" placeholder="Search medicines, health issues, or tips..." autocomplete="off">
+                    <button class="search-btn" id="search-btn">🔍</button>
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </div>
+            </section>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="main-layout">
+        <!-- Left Panel - Health Tips -->
+        <aside class="left-panel">
+            <h3 class="panel-title">💡 Health Tips</h3>
+            <ul class="panel-list">
+                <li class="panel-item" data-tip="sleep">
+                    <span class="item-icon">😴</span>
+                    <span class="item-text">Quality Sleep</span>
+                </li>
+                <li class="panel-item" data-tip="exercise">
+                    <span class="item-icon">🏃‍♀️</span>
+                    <span class="item-text">Regular Exercise</span>
+                </li>
+                <li class="panel-item" data-tip="nutrition">
+                    <span class="item-icon">🥗</span>
+                    <span class="item-text">Balanced Nutrition</span>
+                </li>
+                <li class="panel-item" data-tip="hydration">
+                    <span class="item-icon">💧</span>
+                    <span class="item-text">Stay Hydrated</span>
+                </li>
+                <li class="panel-item" data-tip="stress">
+                    <span class="item-icon">🧘‍♀️</span>
+                    <span class="item-text">Stress Management</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Center Panel - Display Area -->
+        <main class="center-panel">
+            <div class="welcome-message" id="welcome-content">
+                <h2>🏥 Welcome to Your Health Guide</h2>
+                <p>Discover comprehensive medicine information, dosage guidelines, and health tips for better wellness.</p>
+                <p>Click on <strong>Health Issues</strong> for treatment options or <strong>Health Tips</strong> for lifestyle advice.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">💊</span>
+                        <h4>Medicine Database</h4>
+                        <p>Detailed information about medicines, dosages for all age groups, and usage guidelines</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🏠</span>
+                        <h4>Home Remedies</h4>
+                        <p>Natural and effective home remedies to complement medical treatment</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⚡</span>
+                        <h4>Fast Search</h4>
+                        <p>Instant search results with real-time suggestions and comprehensive information</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Panel - Health Issues -->
+        <aside class="right-panel">
+            <h3 class="panel-title">🏥 Health Issues</h3>
+            <ul class="panel-list">
+                <li class="panel-item" data-issue="fever">
+                    <span class="item-icon">🌡️</span>
+                    <span class="item-text">Fever</span>
+                </li>
+                <li class="panel-item" data-issue="cold">
+                    <span class="item-icon">🤧</span>
+                    <span class="item-text">Cold & Cough</span>
+                </li>
+                <li class="panel-item" data-issue="headache">
+                    <span class="item-icon">🤕</span>
+                    <span class="item-text">Headache</span>
+                </li>
+                <li class="panel-item" data-issue="stomach">
+                    <span class="item-icon">🤢</span>
+                    <span class="item-text">Stomach Pain</span>
+                </li>
+                <li class="panel-item" data-issue="bodyache">
+                    <span class="item-icon">💪</span>
+                    <span class="item-text">Body Ache</span>
+                </li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- Modal System -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content" id="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <button class="modal-back" id="modal-back">← Back</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive medicine and health database
+        const healthDatabase = {
+            medicines: {
+                'paracetamol': {
+                    name: 'Paracetamol (Acetaminophen)',
+                    image: '💊',
+                    form: 'Tablets, Syrup, Suspension',
+                    treats: ['Fever', 'Headache', 'Pain'],
+                    dosage: {
+                        infants: '80-120mg every 6 hours',
+                        children: '250-500mg every 6 hours', 
+                        adults: '500-1000mg every 6 hours',
+                        seniors: '500mg every 6 hours (max 3g/day)'
+                    },
+                    description: 'Effective pain reliever and fever reducer. Safe for most age groups when used correctly.',
+                    usageInstructions: 'Take with water, do not exceed recommended dosage.'
+                },
+                'ibuprofen': {
+                    name: 'Ibuprofen',
+                    image: '💊',
+                    form: 'Tablets, Suspension',
+                    treats: ['Fever', 'Headache', 'Body Ache', 'Inflammation'],
+                    dosage: {
+                        infants: '5-10mg/kg every 6-8 hours (6+ months)',
+                        children: '200mg every 6-8 hours',
+                        adults: '400-600mg every 6-8 hours',
+                        seniors: '200-400mg every 8 hours'
+                    },
+                    description: 'Anti-inflammatory pain reliever. Take with food to prevent stomach irritation.',
+                    usageInstructions: 'Take with food, do not exceed recommended dosage.'
+                },
+                'cetirizine': {
+                    name: 'Cetirizine (Antihistamine)',
+                    image: '💊',
+                    form: 'Tablets, Syrup',
+                    treats: ['Cold & Cough', 'Allergies', 'Runny Nose'],
+                    dosage: {
+                        infants: '2.5mg once daily (6-24 months)',
+                        children: '2.5mg twice daily (2-6 years), 5-10mg once daily (6+ years)',
+                        adults: '10mg once daily',
+                        seniors: '10mg once daily'
+                    },
+                    description: 'Antihistamine for allergy relief and cold symptoms. May cause drowsiness.',
+                    usageInstructions: 'Take once daily, do not exceed recommended dosage.'
+                },
+                'aspirin': {
+                    name: 'Aspirin',
+                    image: '💊',
+                    form: 'Tablets, Chewable tablets',
+                    treats: ['Headache', 'Pain', 'Inflammation'],
+                    dosage: {
+                        infants: 'Not recommended',
+                        children: 'Not recommended under 16 years',
+                        adults: '500-1000mg every 4 hours (max 4g/day)',
+                        seniors: '500mg every 4 hours'
+                    },
+                    description: 'Pain reliever and anti-inflammatory. Take with food. Not for children under 16.',
+                    usageInstructions: 'Take with food, do not exceed recommended dosage.'
+                },
+                'dicyclomine': {
+                    name: 'Dicyclomine (Antispasmodic)',
+                    image: '💊',
+                    form: 'Tablets, Syrup, Injection',
+                    treats: ['Stomach Pain', 'Abdominal Cramps'],
+                    dosage: {
+                        infants: '5-10mg 3-4 times daily (6+ months)',
+                        children: '10mg 3-4 times daily (2+ years)',
+                        adults: '20mg 4 times daily',
+                        seniors: '10-20mg 3-4 times daily'
+                    },
+                    description: 'Antispasmodic for stomach cramps and pain. Take 30 minutes before meals.',
+                    usageInstructions: 'Take 30 minutes before meals, do not exceed recommended dosage.'
+                }
+            },
+            
+            healthIssues: {
+                fever: {
+                    title: '🌡️ Fever Treatment',
+                    description: 'Body temperature above 100.4°F (38°C). Common symptom of infection or illness.',
+                    medicines: ['paracetamol', 'ibuprofen'],
+                    homeRemedies: [
+                        '🧊 Apply cold compress to forehead for 15-20 minutes',
+                        '💧 Drink plenty of fluids (water, herbal teas, broths)',
+                        '🛁 Take lukewarm baths to reduce body temperature',
+                        '😴 Get adequate rest in a cool, comfortable room',
+                        '🍯 Consume light, easily digestible foods'
+                    ]
+                },
+                cold: {
+                    title: '🤧 Cold & Cough Treatment',
+                    description: 'Viral infection affecting nose, throat, and sinuses. Usually resolves in 7-10 days.',
+                    medicines: ['cetirizine'],
+                    homeRemedies: [
+                        '🍯 Honey and ginger tea for soothing throat',
+                        '💨 Steam inhalation with eucalyptus oil',
+                        '🧂 Gargle with warm salt water',
+                        '🍋 Drink warm lemon water with honey',
+                        '💧 Use humidifier to keep air moist'
+                    ]
+                },
+                headache: {
+                    title: '🤕 Headache Treatment',
+                    description: 'Pain in head or neck region. Can be tension-type, migraine, or cluster headaches.',
+                    medicines: ['aspirin', 'paracetamol', 'ibuprofen'],
+                    homeRemedies: [
+                        '🧊 Apply cold compress to forehead for 15 minutes',
+                        '💆‍♀️ Gentle massage of temples and neck',
+                        '🫁 Practice deep breathing exercises',
+                        '🌑 Rest in a dark, quiet room',
+                        '🍃 Drink peppermint or chamomile tea'
+                    ]
+                },
+                stomach: {
+                    title: '🤢 Stomach Pain Treatment',
+                    description: 'Discomfort in abdominal area. Can be due to indigestion, gas, or gastritis.',
+                    medicines: ['dicyclomine'],
+                    homeRemedies: [
+                        '🫖 Drink warm ginger tea to reduce nausea',
+                        '🔥 Apply heating pad to stomach area',
+                        '🍚 Eat bland foods like rice, bananas, toast',
+                        '🚫 Avoid spicy, fatty, or acidic foods',
+                        '🌿 Try fennel seeds or peppermint tea'
+                    ]
+                },
+                bodyache: {
+                    title: '💪 Body Ache Treatment',
+                    description: 'General muscle pain and stiffness. Often due to overuse, stress, or viral infections.',
+                    medicines: ['ibuprofen', 'paracetamol'],
+                    homeRemedies: [
+                        '🔥 Apply hot compress for muscle tension',
+                        '🛁 Take warm bath with Epsom salts',
+                        '🧘‍♀️ Gentle stretching and yoga',
+                        '💆‍♀️ Massage with coconut or olive oil',
+                        '😴 Get adequate rest and sleep'
+                    ]
+                }
+            },
+
+            healthTips: {
+                sleep: {
+                    title: '😴 Quality Sleep',
+                    description: 'Quality sleep is essential for physical health, mental clarity, and emotional well-being.',
+                    guidelines: {
+                        'Adults (18-64)': '7-9 hours per night',
+                        'Seniors (65+)': '7-8 hours per night',
+                        'Teenagers': '8-10 hours per night'
+                    },
+                    tips: [
+                        '🕘 Maintain consistent sleep schedule',
+                        '📱 Avoid screens 1 hour before bedtime',
+                        '🌡️ Keep bedroom cool (60-67°F)',
+                        '☕ Limit caffeine after 2 PM',
+                        '🛏️ Create comfortable sleep environment'
+                    ],
+                    proTip: 'Try the 4-7-8 breathing technique: Inhale for 4, hold for 7, exhale for 8 seconds!'
+                },
+                exercise: {
+                    title: '🏃‍♀️ Regular Exercise',
+                    description: 'Regular physical activity is one of the most powerful tools for maintaining health.',
+                    guidelines: {
+                        'Cardio': '150 minutes moderate intensity per week',
+                        'Strength': '2-3 sessions per week',
+                        'Flexibility': 'Daily stretching'
+                    },
+                    tips: [
+                        '🚶‍♀️ Walking or jogging (cardiovascular health)',
+                        '🏋️‍♂️ Weight training (muscle strength)',
+                        '🧘‍♀️ Yoga or Pilates (flexibility & balance)',
+                        '🏊‍♀️ Swimming (full-body workout)',
+                        '🚴‍♀️ Cycling (low-impact cardio)'
+                    ],
+                    proTip: 'Begin with 10-15 minutes daily and gradually increase duration and intensity!'
+                },
+                nutrition: {
+                    title: '🥗 Balanced Nutrition',
+                    description: 'A balanced diet provides your body with essential nutrients for optimal health.',
+                    guidelines: {
+                        'Fruits & Vegetables': '5-9 servings daily',
+                        'Whole Grains': '6-8 servings daily',
+                        'Lean Proteins': '2-3 servings daily'
+                    },
+                    tips: [
+                        '🥬 Vegetables: Half your plate',
+                        '🍗 Protein: Quarter of your plate (palm-sized)',
+                        '🌾 Grains: Quarter of your plate',
+                        '🥑 Healthy fats: 1-2 tablespoons',
+                        '💧 Water: 8-10 glasses daily'
+                    ],
+                    proTip: 'Add one extra serving of vegetables to each meal and choose whole grain options!'
+                },
+                hydration: {
+                    title: '💧 Stay Hydrated',
+                    description: 'Proper hydration is vital for every bodily function, from temperature regulation to nutrient transport.',
+                    guidelines: {
+                        'Men': '15.5 cups (3.7 liters) daily',
+                        'Women': '11.5 cups (2.7 liters) daily',
+                        'During Exercise': 'Extra 12-16 oz per hour'
+                    },
+                    tips: [
+                        '🚰 Plain water (best choice)',
+                        '🍵 Herbal teas and green tea',
+                        '🥛 Low-fat milk and plant-based alternatives',
+                        '🍉 Water-rich fruits (watermelon, oranges)',
+                        '🥒 Hydrating vegetables (cucumber, lettuce)'
+                    ],
+                    proTip: 'Start each day with a glass of water and keep a water bottle visible as a reminder!'
+                },
+                stress: {
+                    title: '🧘‍♀️ Stress Management',
+                    description: 'Effective stress management is crucial for mental health, physical well-being, and overall quality of life.',
+                    guidelines: {
+                        'Deep Breathing': '5-10 minutes daily',
+                        'Meditation': '10-20 minutes daily',
+                        'Physical Activity': '30 minutes daily'
+                    },
+                    tips: [
+                        '🧘‍♀️ Mindfulness meditation and yoga',
+                        '🎵 Listen to calming music',
+                        '📖 Reading or journaling',
+                        '🌿 Spend time in nature',
+                        '👥 Connect with supportive friends/family'
+                    ],
+                    proTip: 'Try the 5-4-3-2-1 technique: Notice 5 things you see, 4 you hear, 3 you touch, 2 you smell, 1 you taste!'
+                }
+            }
+        };
+
+        // DOM elements
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalBody = document.getElementById('modal-body');
+        const modalClose = document.getElementById('modal-close');
+        const modalBack = document.getElementById('modal-back');
+        const searchInput = document.getElementById('search-input');
+        const searchBtn = document.getElementById('search-btn');
+        const searchSuggestions = document.getElementById('search-suggestions');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeLabel = document.getElementById('theme-label');
+
+        // Modal functions
+        function showModal(content) {
+            modalBody.innerHTML = content;
+            modalOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal() {
+            modalOverlay.classList.remove('show');
+            document.body.style.overflow = 'auto';
+            searchSuggestions.classList.remove('show');
+            document.querySelectorAll('.panel-item').forEach(el => el.classList.remove('active'));
+        }
+
+        // Generate medicine content
+        function generateMedicineContent(medicineKey) {
+            const medicine = healthDatabase.medicines[medicineKey];
+            
+            // Find which health issues this medicine treats
+            const treatedIssues = [];
+            Object.entries(healthDatabase.healthIssues).forEach(([issueKey, issue]) => {
+                if (issue.medicines.includes(medicineKey)) {
+                    treatedIssues.push(issue.title);
+                }
+            });
+            
+            return `
+                <h2>${medicine.image} ${medicine.name}</h2>
+                <div class="content-body">
+                    <p><strong>Description:</strong> ${medicine.description}</p>
+                    <p><strong>Form:</strong> ${medicine.form}</p>
+                    <p><strong>Treats:</strong> ${medicine.treats.join(', ')}</p>
+                    
+                    ${treatedIssues.length > 0 ? `
+                    <h3>🏥 Health Issues This Medicine Treats:</h3>
+                    <div class="treated-issues">
+                        ${treatedIssues.map(issue => `<span class="issue-tag">${issue}</span>`).join('')}
+                    </div>
+                    ` : ''}
+                    
+                    <h3>📏 Dosage by Age Group:</h3>
+                    <div class="dosage-grid">
+                        <div class="dosage-item"><strong>Infants:</strong> ${medicine.dosage.infants}</div>
+                        <div class="dosage-item"><strong>Children:</strong> ${medicine.dosage.children}</div>
+                        <div class="dosage-item"><strong>Adults:</strong> ${medicine.dosage.adults}</div>
+                        <div class="dosage-item"><strong>Seniors:</strong> ${medicine.dosage.seniors}</div>
+                    </div>
+                    
+                    <div class="usage-instructions">
+                        <h5>💡 Usage Instructions:</h5>
+                        <p>${medicine.usageInstructions}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate health issue content
+        function generateHealthIssueContent(issueKey) {
+            const issue = healthDatabase.healthIssues[issueKey];
+            let medicinesHtml = '';
+            
+            issue.medicines.forEach(medKey => {
+                const medicine = healthDatabase.medicines[medKey];
+                medicinesHtml += `
+                    <div class="medicine-card">
+                        <div class="medicine-header">
+                            <h4>${medicine.image} ${medicine.name}</h4>
+                        </div>
+                        <div class="medicine-details">
+                            <p><strong>Form:</strong> ${medicine.form}</p>
+                            <div class="dosage-grid">
+                                <div class="dosage-item"><strong>Infants:</strong> ${medicine.dosage.infants}</div>
+                                <div class="dosage-item"><strong>Children:</strong> ${medicine.dosage.children}</div>
+                                <div class="dosage-item"><strong>Adults:</strong> ${medicine.dosage.adults}</div>
+                                <div class="dosage-item"><strong>Seniors:</strong> ${medicine.dosage.seniors}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            return `
+                <h2>${issue.title}</h2>
+                <div class="content-body">
+                    <p><strong>Overview:</strong> ${issue.description}</p>
+                    
+                    <div class="medicine-section">
+                        <h3>💊 Recommended Medicines</h3>
+                        ${medicinesHtml}
+                    </div>
+                    
+                    <div class="remedy-section">
+                        <h3>🏠 Home Remedies</h3>
+                        <ul class="remedy-list">
+                            ${issue.homeRemedies.map(remedy => `<li>${remedy}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generate health tip content
+        function generateHealthTipContent(tipKey) {
+            const tip = healthDatabase.healthTips[tipKey];
+            let guidelinesHtml = '';
+            
+            Object.entries(tip.guidelines).forEach(([key, value]) => {
+                guidelinesHtml += `<div class="info-item"><strong>${key}:</strong> ${value}</div>`;
+            });
+
+            return `
+                <h2>${tip.title}</h2>
+                <div class="content-body">
+                    <p><strong>Overview:</strong> ${tip.description}</p>
+                    
+                    <h3>📋 Guidelines:</h3>
+                    <div class="info-grid">
+                        ${guidelinesHtml}
+                    </div>
+                    
+                    <h3>💡 Tips:</h3>
+                    <ul>
+                        ${tip.tips.map(tipItem => `<li>${tipItem}</li>`).join('')}
+                    </ul>
+                    
+                    <div class="tip-box">
+                        <strong>💡 Pro Tip:</strong> ${tip.proTip}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event listeners for health tips
+        document.querySelectorAll('[data-tip]').forEach(item => {
+            item.addEventListener('click', function() {
+                const tipKey = this.getAttribute('data-tip');
+                const content = generateHealthTipContent(tipKey);
+                showModal(content);
+                document.querySelectorAll('.panel-item').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Event listeners for health issues
+        document.querySelectorAll('[data-issue]').forEach(item => {
+            item.addEventListener('click', function() {
+                const issueKey = this.getAttribute('data-issue');
+                const content = generateHealthIssueContent(issueKey);
+                showModal(content);
+                document.querySelectorAll('.panel-item').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Modal close handlers
+        modalClose.addEventListener('click', hideModal);
+        modalBack.addEventListener('click', hideModal);
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) hideModal();
+        });
+
+        // ESC key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
+                hideModal();
+            }
+        });
+
+        // Search functionality
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            if (!searchTerm) return;
+
+            // Search medicines
+            const medicine = Object.keys(healthDatabase.medicines).find(key => 
+                key.includes(searchTerm) || 
+                healthDatabase.medicines[key].name.toLowerCase().includes(searchTerm)
+            );
+            
+            if (medicine) {
+                const content = generateMedicineContent(medicine);
+                showModal(content);
+                searchSuggestions.classList.remove('show');
+                return;
+            }
+
+            // Search health issues
+            const issue = Object.keys(healthDatabase.healthIssues).find(key => 
+                key.includes(searchTerm) || 
+                healthDatabase.healthIssues[key].title.toLowerCase().includes(searchTerm)
+            );
+            
+            if (issue) {
+                const content = generateHealthIssueContent(issue);
+                showModal(content);
+                searchSuggestions.classList.remove('show');
+                return;
+            }
+
+            // Search health tips
+            const tip = Object.keys(healthDatabase.healthTips).find(key => 
+                key.includes(searchTerm) || 
+                healthDatabase.healthTips[key].title.toLowerCase().includes(searchTerm)
+            );
+            
+            if (tip) {
+                const content = generateHealthTipContent(tip);
+                showModal(content);
+                searchSuggestions.classList.remove('show');
+                return;
+            }
+
+            // No results found
+            showModal(`
+                <h2>🔍 Search Results</h2>
+                <div class="content-body">
+                    <p>No results found for "<strong>${searchTerm}</strong>"</p>
+                    <h3>Try searching for:</h3>
+                    <ul>
+                        <li>Medicines: paracetamol, ibuprofen, cetirizine, aspirin</li>
+                        <li>Health Issues: fever, cold, headache, stomach pain, body ache</li>
+                        <li>Health Tips: sleep, exercise, nutrition, hydration, stress</li>
+                    </ul>
+                </div>
+            `);
+            searchSuggestions.classList.remove('show');
+        }
+
+        // Search suggestions
+        let searchTimeout;
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                searchSuggestions.classList.remove('show');
+                return;
+            }
+
+            searchTimeout = setTimeout(() => {
+                const suggestions = [];
+
+                // Search medicines
+                Object.entries(healthDatabase.medicines).forEach(([key, medicine]) => {
+                    if (key.includes(searchTerm) || medicine.name.toLowerCase().includes(searchTerm)) {
+                        suggestions.push({
+                            icon: medicine.image,
+                            title: medicine.name,
+                            category: 'Medicine',
+                            desc: `Treats: ${medicine.treats.join(', ')}`,
+                            searchKey: key,
+                            type: 'medicine'
+                        });
+                    }
+                });
+
+                // Search health issues
+                Object.entries(healthDatabase.healthIssues).forEach(([key, issue]) => {
+                    if (key.includes(searchTerm) || issue.title.toLowerCase().includes(searchTerm)) {
+                        suggestions.push({
+                            icon: issue.title.charAt(0),
+                            title: issue.title,
+                            category: 'Health Issue',
+                            desc: 'View treatment options and remedies',
+                            searchKey: key,
+                            type: 'issue'
+                        });
+                    }
+                });
+
+                // Search health tips
+                Object.entries(healthDatabase.healthTips).forEach(([key, tip]) => {
+                    if (key.includes(searchTerm) || tip.title.toLowerCase().includes(searchTerm)) {
+                        suggestions.push({
+                            icon: tip.title.charAt(0),
+                            title: tip.title,
+                            category: 'Health Tip',
+                            desc: 'Learn healthy lifestyle practices',
+                            searchKey: key,
+                            type: 'tip'
+                        });
+                    }
+                });
+
+                // Display suggestions
+                if (suggestions.length > 0) {
+                    searchSuggestions.innerHTML = suggestions.map(suggestion => `
+                        <div class="suggestion-item" data-search="${suggestion.searchKey}" data-type="${suggestion.type}">
+                            <div class="suggestion-icon">${suggestion.icon}</div>
+                            <div class="suggestion-content">
+                                <div class="suggestion-category">${suggestion.category}</div>
+                                <div class="suggestion-title">${suggestion.title}</div>
+                                <div class="suggestion-desc">${suggestion.desc}</div>
+                            </div>
+                        </div>
+                    `).join('');
+                    searchSuggestions.classList.add('show');
+                } else {
+                    searchSuggestions.classList.remove('show');
+                }
+            }, 100);
+        });
+
+        // Handle suggestion clicks
+        searchSuggestions.addEventListener('click', function(e) {
+            const suggestionItem = e.target.closest('.suggestion-item');
+            if (suggestionItem) {
+                const searchKey = suggestionItem.getAttribute('data-search');
+                const type = suggestionItem.getAttribute('data-type');
+                
+                let content = '';
+                if (type === 'medicine') {
+                    content = generateMedicineContent(searchKey);
+                } else if (type === 'issue') {
+                    content = generateHealthIssueContent(searchKey);
+                } else if (type === 'tip') {
+                    content = generateHealthTipContent(searchKey);
+                }
+                
+                showModal(content);
+            }
+        });
+
+        // Search button and enter key
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchSuggestions.contains(e.target)) {
+                searchSuggestions.classList.remove('show');
+            }
+        });
+
+        // Dark mode toggle
+        themeToggle.addEventListener('change', function() {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeLabel.textContent = '☀️';
+            } else {
+                themeLabel.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
